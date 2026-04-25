@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách Ghi chú</title>
+    <style>
+        table { width: 100%; border-collapse: collapse; margin-top: 20px;}
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+<h2>Danh sách Ghi chú (Todo List)</h2>
+
+<a th:href="@{/create}">+ Thêm ghi chú mới</a>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nội dung</th>
+        <th>Ngày hết hạn</th>
+        <th>Trạng thái</th>
+        <th>Độ ưu tiên</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="task : ${todos}">
+        <td th:text="${task.id}">1</td>
+        <td th:text="${task.content}">Làm bài tập</td>
+        <td th:text="${task.dueDate}">2023-12-31</td>
+        <td th:text="${task.status}">Pending</td>
+        <td th:text="${task.priority}">High</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
